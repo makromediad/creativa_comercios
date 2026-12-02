@@ -1,0 +1,74 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 1000" fill="none">
+  <defs>
+    <linearGradient id="background" x1="0" y1="0" x2="1600" y2="1000" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#f5f9ff"/><stop offset=".52" stop-color="#fffdf7"/><stop offset="1" stop-color="#ffefcd"/>
+    </linearGradient>
+    <linearGradient id="wall" x1="800" y1="100" x2="1490" y2="840" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#fff"/><stop offset="1" stop-color="#e4f0ff"/>
+    </linearGradient>
+    <linearGradient id="counter" x1="850" y1="625" x2="1510" y2="900" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#e0ab70"/><stop offset="1" stop-color="#b77a51"/>
+    </linearGradient>
+    <linearGradient id="blouse" x1="945" y1="390" x2="1155" y2="710" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#4981aa"/><stop offset="1" stop-color="#24557f"/>
+    </linearGradient>
+    <filter id="shadow" x="-30%" y="-30%" width="160%" height="180%"><feGaussianBlur stdDeviation="18"/></filter>
+  </defs>
+  <path d="M0 0h1600v1000H0z" fill="url(#background)"/>
+  <circle cx="170" cy="170" r="190" fill="#ffefc5" opacity=".7"/>
+  <circle cx="790" cy="160" r="200" fill="#e9f3ff"/>
+  <path d="M0 810c260-100 450-70 680 25s505 40 920-35v200H0z" fill="#eef5fb"/>
+  <path d="M100 478c150-68 260-56 350 30s185 100 285 55" stroke="#b9d0e7" stroke-width="5" stroke-linecap="round" stroke-dasharray="4 20"/>
+  <g fill="#e8b647" opacity=".6"><circle cx="275" cy="368" r="6"/><circle cx="652" cy="235" r="8"/><circle cx="655" cy="740" r="7"/><path d="m495 215 5 16 16 5-16 5-5 16-5-16-16-5 16-5z"/></g>
+  <!-- A light, friendly neighborhood clothing stall -->
+  <ellipse cx="1172" cy="900" rx="395" ry="35" fill="#244568" opacity=".11" filter="url(#shadow)"/>
+  <rect x="767" y="123" width="730" height="730" rx="42" fill="url(#wall)" stroke="#bbd1e2" stroke-width="5"/>
+  <path d="M785 190h695" stroke="#d4e2ec" stroke-width="5"/>
+  <rect x="795" y="92" width="674" height="89" rx="25" fill="#f6cf73"/>
+  <path d="M832 92h73l-22 89h-74zm153 0h73l-22 89h-74zm153 0h73l-22 89h-74zm153 0h73l-22 89h-74z" fill="#fff5dc" opacity=".85"/>
+  <!-- Clothes hanging from the rail -->
+  <path d="M1190 270h250m-228 0v-25m202 25v-25" stroke="#67899e" stroke-width="8" stroke-linecap="round"/>
+  <g stroke="#7290a0" stroke-width="4" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M1242 274c0-9 12-13 12-4 0 4-3 6-7 9l-30 20h60l-30-20"/>
+    <path d="M1322 274c0-9 12-13 12-4 0 4-3 6-7 9l-30 20h60l-30-20"/>
+    <path d="M1402 274c0-9 12-13 12-4 0 4-3 6-7 9l-30 20h60l-30-20"/>
+  </g>
+  <path d="m1218 302-20 19 12 40 15-7v115h50V354l15 7 12-40-20-19-19-6c-3 13-25 13-28 0z" fill="#eea796"/>
+  <path d="m1298 302-20 19 12 40 15-7v115h50V354l15 7 12-40-20-19-19-6c-3 13-25 13-28 0z" fill="#e8c168"/>
+  <path d="m1378 302-20 19 12 40 15-7v115h50V354l15 7 12-40-20-19-19-6c-3 13-25 13-28 0z" fill="#84b8b3"/>
+  <!-- Shelves with folded garments -->
+  <rect x="800" y="280" width="125" height="245" rx="10" fill="#e4edf2"/>
+  <path d="M808 375h110m-110 79h110m-110 66h110" stroke="#b8cfdc" stroke-width="7"/>
+  <rect x="823" y="343" width="80" height="15" rx="7" fill="#e5a895"/><rect x="816" y="359" width="89" height="13" rx="6" fill="#e7c268"/>
+  <rect x="821" y="422" width="84" height="15" rx="7" fill="#8caec5"/><rect x="815" y="438" width="90" height="13" rx="6" fill="#b8d9d4"/>
+  <rect x="824" y="491" width="80" height="13" rx="6" fill="#ddbbb0"/><rect x="816" y="505" width="91" height="12" rx="6" fill="#a6c9d4"/>
+  <!-- Shopkeeper, smiling and helping at her counter -->
+  <path d="M981 335c-2-83 32-122 91-122 62 0 94 40 90 112l-7 100H979z" fill="#363044"/>
+  <path d="M1018 367v42c0 26 20 37 54 37 33 0 51-11 51-37v-43z" fill="#bc7b5e"/>
+  <path d="M1006 316c0-55 27-88 69-88 44 0 70 33 70 88v30c0 49-31 82-70 82-40 0-69-34-69-82z" fill="#d89a77"/>
+  <path d="M1002 306c-3-58 25-91 73-91 52 0 77 33 75 88-20-5-44-21-61-41-19 22-49 39-87 44z" fill="#363044"/>
+  <path d="M1012 311c-16-3-19 9-13 25 4 9 9 13 17 14m125-39c16-3 19 9 13 25-4 9-9 13-17 14" fill="#d89a77"/>
+  <path d="M1034 319c5-4 11-4 16 0m52 0c5-4 11-4 16 0" stroke="#533b38" stroke-width="4" stroke-linecap="round"/>
+  <circle cx="1043" cy="330" r="3.5" fill="#35313b"/><circle cx="1110" cy="330" r="3.5" fill="#35313b"/>
+  <path d="M1075 331l-3 18h8m-25 17c11 12 30 12 42 0" stroke="#9b5b4d" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M1018 402c-37 7-60 22-75 57l-33 124 48 21 31-83 3 112h166l4-112 31 83 48-21-33-124c-15-35-40-50-76-57-7 20-26 34-57 34-30 0-50-14-57-34z" fill="url(#blouse)"/>
+  <path d="M1039 433v186m73-186v186" stroke="#b7d4e0" stroke-width="4" opacity=".7"/>
+  <path d="M1040 509h72v85c0 14-12 25-26 25h-20c-14 0-26-11-26-25z" fill="#e1c49f"/>
+  <path d="M1040 509h72v19h-72z" fill="#f2dfc8"/>
+  <!-- Counter and welcoming gesture -->
+  <path d="M912 574c-5 16 0 29 18 36l62 26 18-30-54-33-14-28z" fill="#d89a77"/>
+  <path d="M1228 573c6 16 0 29-18 36l-60 26-18-30 53-33 14-28z" fill="#d89a77"/>
+  <rect x="827" y="634" width="633" height="218" rx="18" fill="url(#counter)"/>
+  <rect x="805" y="615" width="676" height="43" rx="12" fill="#f2d2ad"/>
+  <path d="M860 687h570m-570 98h570" stroke="#9e684d" stroke-width="5" opacity=".25"/>
+  <path d="M1131 605c9-10 21-14 31-12l26 6c8 2 7 12-1 13l-39 5-19 8-14-12zM1007 606c-9-10-21-14-31-12l-26 6c-8 2-7 12 1 13l39 5 19 8 14-12z" fill="#dfa17d"/>
+  <!-- Neatly folded clothes and a simple sale device -->
+  <rect x="1020" y="575" width="112" height="18" rx="8" fill="#79adae"/><rect x="1008" y="592" width="136" height="22" rx="9" fill="#edb1a0"/>
+  <path d="M1294 547h70l13 68h-96z" fill="#345d7d"/><rect x="1302" y="554" width="53" height="40" rx="4" fill="#e6f2f5"/>
+  <circle cx="1329" cy="603" r="3" fill="#f3c35e"/>
+  <g transform="translate(165 640)" opacity=".7">
+    <rect width="170" height="158" rx="28" fill="#fff" stroke="#d5e5ef" stroke-width="4"/>
+    <path d="M49 66h72l-7 58H56z" fill="#f3c86a"/>
+    <path d="M66 69V53c0-13 7-21 19-21s19 8 19 21v16" stroke="#bd8a3e" stroke-width="5" stroke-linecap="round"/>
+  </g>
+</svg>

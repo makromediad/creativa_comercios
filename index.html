@@ -1,0 +1,847 @@
+<!DOCTYPE html>
+<html lang="es-PE" data-type="software" data-radius="soft" data-ground="sky" data-buttons="solid" data-motion>
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Creativa Digital AQP — Tu tienda merece más que un cuaderno | Arequipa</title>
+  <meta name="description" content="Creativa Comercios organiza tu inventario, cierra ventas por WhatsApp y te devuelve el control de tu negocio, todo por S/ 99.00 al mes.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://creativa-comercios.com/">
+  <meta property="og:title" content="Creativa Digital AQP — Tu tienda merece más que un cuaderno | Arequipa">
+  <meta property="og:description" content="Creativa Comercios organiza tu inventario, cierra ventas por WhatsApp y te devuelve el control de tu negocio, todo por S/ 99.00 al mes.">
+  <meta property="og:image" content="assets/og-hero.svg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:site_name" content="Creativa Digital AQP">
+  <meta property="og:locale" content="es_PE">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Creativa Digital AQP — Tu tienda merece más que un cuaderno | Arequipa">
+  <meta name="twitter:description" content="Creativa Comercios organiza tu inventario, cierra ventas por WhatsApp y te devuelve el control de tu negocio, todo por S/ 99.00 al mes.">
+  <meta name="twitter:image" content="assets/og-hero.svg">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='24' fill='%231e3a8a'/%3E%3Ctext x='50' y='62' font-family='system-ui, sans-serif' font-size='48' fill='%23fbbf24' text-anchor='middle' font-weight='bold'%3ECC%3C/text%3E%3C/svg%3E" type="image/svg+xml">
+  <meta name="theme-color" content="#1e3a8a">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&family=Geist+Mono:wght@400&display=swap" rel="stylesheet">
+  <noscript>Este sitio funciona mejor con JavaScript habilitado.</noscript>
+  <style>
+    /* ===== Base y variables (landing-page-design skill - Part B) ===== */
+    :root {
+      --p-bg: #ffffff;
+      --p-fg: #0f172a;
+      --p-accent: #fbbf24;
+      --p-accent-dark: #d97706;
+      --p-muted: #64748b;
+      --p-border: #e2e8f0;
+      --p-surface: #f8fafc;
+      --p-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06);
+
+      /* Ilustración decorativa del comercio */
+      --bg-commerces: url('assets/fondo-comercio.svg');
+      --font-display: "Geist", system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+      --font-body: "Geist", system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+      --font-mono: "Geist Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+      --radius: 12px;
+      --radius-lg: 16px;
+      /* Motion base curve (B7) */
+      --curve-base: cubic-bezier(0.22, 1, 0.36, 1);
+      --dur-500: 500ms;
+      --dur-300: 300ms;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: var(--font-body);
+      color: var(--p-fg);
+      background: var(--p-bg);
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+      overflow-x: hidden;
+      position: relative;
+      isolation: isolate;
+    }
+    body::before {
+      content: "";
+      position: fixed;
+      inset: -4%;
+      background: #fff var(--bg-commerces) center / cover no-repeat;
+      opacity: 0.46;
+      pointer-events: none;
+      z-index: -1;
+      animation: background-drift 24s ease-in-out infinite alternate;
+    }
+    @keyframes background-drift {
+      from { transform: scale(1) translate3d(0, 0, 0); }
+      to { transform: scale(1.05) translate3d(-1%, -1%, 0); }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      body::before { animation: none; }
+    }
+    a { color: var(--p-accent-dark); text-decoration: none; }
+    img { max-width: 100%; height: auto; display: block; }
+
+    .skip-link {
+      position: absolute;
+      top: -1000px;
+      left: 0;
+      background: var(--p-accent-dark);
+      color: #fff;
+      padding: 8px 16px;
+      z-index: 10000;
+      border-radius: 4px;
+    }
+    .skip-link:focus { top: 16px; left: 16px; }
+
+    /* ===== Typography text styles (B1) — Geist only, no italics, no ultra bold ===== */
+    h1, h2, h3, h4, h5 { font-family: var(--font-display); line-height: 1.2; font-weight: 600; font-style: normal; }
+    h1 { font-size: 3.75rem; line-height: 1.1; } /* text-6xl Heading 1 */
+    h2 { font-size: 3rem; line-height: 1.15; }    /* text-5xl Heading 2 */
+    h3 { font-size: 2.25rem; line-height: 1.2; }  /* text-4xl Heading 3 */
+    h4 { font-size: 1.875rem; line-height: 1.2; } /* text-3xl Heading 4 */
+    h5 { font-size: 1.5rem; line-height: 1.2; }   /* text-5xl Heading 5 */
+    p { margin-bottom: 1rem; }
+    strong { color: var(--p-fg); font-weight: 600; }
+    .muted { color: var(--p-muted); }
+
+    /* Text-wrap: no orphaned words (B1) */
+    h1, h2, h3, h4, h5 { text-wrap: balance; }
+    p, li { text-wrap: pretty; }
+
+    /* Hero heading gradient (B5) - light theme since bg is white: #000000 → #666666 */
+    .hero h1 {
+      background: linear-gradient(90deg, #000000, #666666);
+      -webkit-background-clip: text;
+      background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    /* ===== Layout ===== */
+    .wrap {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 0 24px;
+    }
+    .grid { display: grid; gap: 24px; }
+    @media (min-width: 768px) {
+      .wrap { padding: 0 32px; }
+      .grid { grid-template-columns: repeat(12, 1fr); }
+    }
+
+    .span-12 { grid-column: span 12; }
+    .span-6 { grid-column: span 6; }
+    .span-4 { grid-column: span 4; }
+    .span-3 { grid-column: span 3; }
+
+    /* ===== Nav ===== */
+    .nav {
+      position: sticky;
+      top: 0;
+      background: rgba(255, 255, 255, 0.85);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      border-bottom: 1px solid var(--p-border);
+      z-index: 100;
+    }
+    .nav .wrap { display: flex; align-items: center; justify-content: space-between; gap: 16px; padding: 16px 24px; }
+    .nav__logo { display: flex; align-items: center; gap: 10px; font-weight: 700; font-size: 1.125rem; color: var(--p-fg); }
+    .nav__logo .mark { width: 32px; height: 32px; border-radius: var(--radius); background: var(--p-accent-dark); display: flex; align-items: center; justify-content: center; color: #fff; font-weight: 600; font-size: 1rem; }
+    .nav__list { display: flex; gap: 24px; list-style: none; }
+    .nav__link { color: var(--p-fg); font-size: 0.95rem; font-weight: 500; }
+    .nav__link:hover { color: var(--p-accent-dark); }
+    .nav__toggle { display: none; align-items: center; justify-content: center; width: 40px; height: 40px; background: var(--p-surface); border: 1px solid var(--p-border); border-radius: 8px; cursor: pointer; }
+
+    /* ===== Hero ===== */
+    .hero {
+      padding: 100px 0 80px;
+      text-align: center;
+      position: relative;
+    }
+    .hero::before {
+      content: "";
+      position: absolute;
+      top: -60px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 560px;
+      height: 560px;
+      background: radial-gradient(circle, rgba(251, 191, 36, 0.18), transparent 70%);
+      pointer-events: none;
+      animation: float 6s ease-in-out infinite;
+      z-index: 0;
+    }
+    .hero .wrap { position: relative; z-index: 1; }
+    .hero h1 { font-size: 4rem; margin-bottom: 24px; animation: fadeUp 0.8s var(--curve-base) forwards; }
+    .hero p { font-size: 1.25rem; color: var(--p-muted); max-width: 680px; margin: 0 auto 32px; animation: fadeUp 0.8s var(--curve-base) 0.15s forwards; }
+    .hero .btn-row { display: flex; gap: 12px; justify-content: center; animation: fadeUp 0.8s var(--curve-base) 0.3s forwards; }
+
+    /* ===== Buttons ===== */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      border-radius: var(--radius);
+      font-weight: 600;
+      font-size: 1rem;
+      cursor: pointer;
+      transition: background var(--dur-300) var(--curve-base), border-color var(--dur-300) var(--curve-base);
+      border: none;
+    }
+    .btn--primary { background: var(--p-accent-dark); color: #fff; padding: 14px 28px; }
+    .btn--primary:hover { background: #b45309; }
+    .btn--secondary { background: transparent; color: var(--p-fg); border: 1px solid var(--p-border); padding: 12px 24px; }
+    .btn--secondary:hover { border-color: var(--p-fg); background: var(--p-surface); }
+    .btn--wide { width: 100%; }
+    @media (min-width: 768px) { .btn--wide { width: auto; } }
+    .btn--xl { padding: 18px 36px; font-size: 1.125rem; }
+
+    /* ===== Cards ===== */
+    .card {
+      background: var(--p-surface);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border: 1px solid var(--p-border);
+      border-radius: var(--radius-lg);
+      padding: 32px 24px;
+      transition: transform var(--dur-300) var(--curve-base), box-shadow var(--dur-300) var(--curve-base);
+    }
+    .card:hover {
+      transform: translateY(-6px);
+      box-shadow: 0 20px 40px rgba(15, 23, 42, 0.08);
+    }
+    .card h3 { font-size: 1.5rem; margin-bottom: 12px; }
+    .card p { color: var(--p-muted); font-size: 0.95rem; }
+
+    .features-grid { display: grid; gap: 20px; margin-top: 40px; }
+    @media (min-width: 768px) {
+      .features-grid { grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); }
+    }
+
+    /* ===== Section ===== */
+    .section { padding: 100px 0; }
+    .section + .section { border-top: 1px solid var(--p-border); }
+    .section--dark {
+      background: #0f172a;
+      color: #fff;
+    }
+    .section--dark h2, .section--dark h3, .section--dark h4 { color: #ffffff; }
+    .section--dark p { color: #cbd5e1; }
+    .section--dark .muted { color: #9ca3af; }
+    .section--dark .card {
+      background: rgba(31, 31, 31, 0.6);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      border-radius: var(--radius-lg);
+    }
+    .section--dark .card h3 { color: #ffffff; }
+    .section--dark .card p { color: #cbd5e1; }
+
+    .section-head { margin-bottom: 32px; text-align: center; }
+    .section-head h2 { margin-bottom: 8px; }
+    .section-head p { margin: 0; color: var(--p-muted); max-width: 680px; margin-left: auto; margin-right: auto; }
+
+    /* ===== Cómo funciona ===== */
+    .steps { display: grid; gap: 32px; margin-top: 40px; }
+    @media (min-width: 768px) {
+      .steps { grid-template-columns: repeat(3, 1fr); }
+    }
+    .step { position: relative; }
+    .step__number {
+      font-size: 3rem;
+      font-weight: 600;
+      color: var(--p-accent-dark);
+      line-height: 1;
+      flex-shrink: 0;
+    }
+    .step__content h3 { margin-bottom: 8px; font-size: 1.5rem; }
+    .step__visual {
+      width: 96px;
+      height: 96px;
+      margin: 16px auto 0;
+      background: var(--p-muted-dark, #94a3b8);
+      border-radius: 20px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+      position: relative;
+    }
+    .step__visual img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform var(--dur-500) var(--curve-base);
+    }
+    .step:hover .step__visual img { transform: scale(1.05); }
+
+/* ===== Animations ===== */
+@keyframes fadeUp {
+  from { opacity: 0; transform: translateY(20px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+@keyframes float {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-20px); }
+}
+@keyframes pulse {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.5; }
+}
+@keyframes slideIn {
+  from { opacity: 0; transform: translateX(-20px); }
+  to { opacity: 1; transform: translateX(0); }
+}
+@keyframes shimmer {
+  0% { transform: translateX(-100%); }
+  100% { transform: translateX(100%); }
+}
+@keyframes bounce {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-12px); }
+}
+@keyframes rotate-slow {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+@keyframes glow {
+  0%, 100% { box-shadow: 0 0 20px rgba(251, 191, 36, 0.35); }
+  50% { box-shadow: 0 0 40px rgba(251, 191, 36, 0.6); }
+}
+@keyframes wiggle {
+  0%, 100% { transform: rotate(-3deg); }
+  50% { transform: rotate(3deg); }
+}
+@keyframes fade-in {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+@keyframes slide-up {
+  from { opacity: 0; transform: translateY(40px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+@keyframes float-up {
+  0%, 100% { transform: translateY(0) scale(1); }
+  50% { transform: translateY(-8px) scale(1.02); }
+}
+@keyframes scale-pop {
+  0% { transform: scale(0.95); opacity: 0; }
+  100% { transform: scale(1); opacity: 1; }
+}
+
+/* Reveal animations on scroll */
+.reveal {
+  opacity: 0;
+  transform: translateY(30px);
+  transition: var(--dur-700) var(--curve-base);
+}
+.reveal.visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* Entrance animations for objects */
+.hero h1, .hero p, .hero .btn-row {
+  animation: slide-up var(--dur-700) var(--curve-base) backwards;
+}
+.section-head h2 {
+  animation: slide-up var(--dur-600) var(--curve-base) backwards;
+}
+.section-head p {
+  animation: slide-up var(--dur-600) var(--curve-base) 0.15s backwards;
+}
+.card {
+  animation: scale-pop var(--dur-600) var(--curve-base) backwards;
+}
+.btn {
+  animation: scale-pop var(--dur-400) var(--curve-base) backwards;
+}
+.nav__link {
+  animation: slide-up var(--dur-500) var(--curve-base) backwards;
+}
+.whatsapp-float {
+  animation: bounce 3s ease-in-out infinite;
+}
+
+/* Hover effects on objects */
+.card:hover {
+  animation: float-up 0.4s var(--curve-base) forwards;
+}
+.btn:hover {
+  animation: scale-pop 0.3s var(--curve-base) forwards;
+}
+.nav__link:hover {
+  animation: wiggle 0.4s var(--curve-base) infinite;
+}
+.plan-card {
+  position: relative;
+  overflow: hidden;
+}
+.plan-card::before {
+  content: '';
+  position: absolute;
+  inset: -50% -100%;
+  background: linear-gradient(120deg, transparent 0%, rgba(255,255,255,0.25) 40%, rgba(255,255,255,0.45) 50%, rgba(255,255,255,0.25) 60%, transparent 100%);
+  transform: skewX(-25deg);
+  animation: shimmer 3s infinite;
+  opacity: 0;
+  transition: opacity var(--dur-300) var(--curve-base);
+}
+.plan-card:hover::before {
+  opacity: 1;
+}
+
+/* Feature image hover lift */
+.step__visual img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform var(--dur-500) var(--curve-base);
+}
+.step:hover .step__visual img { transform: scale(1.05); }
+
+/* WhatsApp button extra glow on hover */
+.whatsapp-float:hover {
+  transform: scale(1.12);
+  background: #128c7e;
+  box-shadow: 0 8px 28px rgba(37, 211, 102, 0.55);
+}
+
+/* Reduce motion fallback */
+@media (prefers-reduced-motion: reduce) {
+  body::before { animation: none; }
+  .hero h1, .hero p, .hero .btn-row,
+  .section-head h2, .section-head p,
+  .card, .btn, .nav__link,
+  .whatsapp-float {
+    animation: none !important;
+  }
+  .card:hover, .btn:hover, .nav__link:hover {
+    animation: none !important;
+  }
+}
+
+    /* ===== CTA / Plan (plan único S/ 99.00) ===== */
+    .plan-card {
+      background: #1e3a8a;
+      color: #fff;
+      border-radius: var(--radius-lg);
+      padding: 64px 32px;
+      text-align: center;
+      position: relative;
+      overflow: hidden;
+      /* Glassmorphism */
+      background: linear-gradient(135deg, rgba(30, 58, 138, 0.85), rgba(30, 58, 138, 0.55));
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      box-shadow: 0 24px 60px rgba(30, 58, 138, 0.35);
+    }
+    .plan-card h2 { color: #fff; font-size: 3rem; margin-bottom: 16px; font-style: normal; }
+    .plan-card p { color: #cbd5e1; margin-bottom: 32px; font-size: 1.125rem; max-width: 680px; margin-left: auto; margin-right: auto; }
+    .plan-price { font-size: 4.5rem; font-weight: 800; display: inline-block; }
+    .plan-sub { font-size: 1rem; color: #fbbf24; font-weight: 600; margin-bottom: 8px; display: block; }
+
+    /* ===== Cierre / Footer ===== */
+    footer.footer {
+      padding: 80px 0 40px;
+      border-top: 1px solid var(--p-border);
+      background: var(--p-surface);
+    }
+    .footer .wrap { display: grid; gap: 40px; }
+    .footer__brand { display: flex; flex-direction: column; gap: 16px; }
+    .footer__lede { color: var(--p-muted); font-size: 0.95rem; max-width: 320px; }
+    .footer__col h3 { font-size: 1rem; margin-bottom: 16px; color: var(--p-fg); font-style: normal; }
+    .footer__col ul { list-style: none; display: flex; flex-direction: column; gap: 8px; }
+    .footer__col a { color: var(--p-muted); font-size: 0.95rem; font-style: normal; }
+    .footer__col a:hover { color: var(--p-accent-dark); }
+    .footer__legal {
+      border-top: 1px solid var(--p-border);
+      padding-top: 24px;
+      color: var(--p-muted);
+      font-size: 0.875rem;
+    }
+
+    /* ===== Tu rutina: antes y después ===== */
+    .tu-rutina { padding: 100px 0; }
+    .features-grid { margin-top: 40px; }
+
+    /* ===== Video ===== */
+    .video-container { position: relative; padding-bottom: 56.25%; height: 0; margin: 40px 0; max-width: 900px; margin-left: auto; margin-right: auto; }
+    .video-container video { position: absolute; top: 0; left: 0; width: 100%; height: 100%; border-radius: 12px; box-shadow: 0 20px 40px rgba(0,0,0,0.3); }
+
+    /* ===== Testimonios ===== */
+    .testimonios-card { font-style: normal; }
+    .testimonios-card p { font-size: 1.125rem; line-height: 1.6; margin-bottom: 16px; font-style: normal; }
+    .testimonios-card p.author { color: #fbbf24; font-weight: 600; font-style: normal; margin-bottom: 0; }
+
+    /* ===== CTA fijo móvil ===== */
+    .actionbar {
+      position: fixed;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      padding: 12px 24px;
+      display: none;
+      background: rgba(255, 255, 255, 0.92);
+      backdrop-filter: blur(12px);
+      border-top: 1px solid var(--p-border);
+      z-index: 90;
+      text-align: center;
+    }
+    .actionbar a { display: block; width: 100%; max-width: 320px; margin: 0 auto; }
+
+    /* ===== WhatsApp flotante ===== */
+    .whatsapp-float {
+      position: fixed;
+      bottom: 24px;
+      right: 24px;
+      width: 56px;
+      height: 56px;
+      background: #25d366;
+      color: #fff;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 6px 20px rgba(37, 211, 102, 0.45);
+      z-index: 95;
+      text-decoration: none;
+      transition: transform var(--dur-300) var(--curve-base), background var(--dur-300) var(--curve-base);
+    }
+    .whatsapp-float:hover { transform: scale(1.08); background: #128c7e; }
+    .whatsapp-float svg { width: 30px; height: 30px; fill: currentColor; }
+
+    /* ===== Responsive ===== */
+    @media (max-width: 767px) {
+      .hero h1 { font-size: 2.75rem; }
+      .plan-price { font-size: 3rem; }
+      .section { padding: 80px 0; }
+      .actionbar { display: block; }
+      .whatsapp-float { bottom: 88px; width: 52px; height: 52px; }
+      body { padding-bottom: 72px; }
+      .nav__toggle { display: flex; }
+      .nav__list { display: none; position: absolute; top: 100%; left: 0; right: 0; background: #ffffff; flex-direction: column; gap: 0; padding: 8px 24px 16px; border-bottom: 1px solid var(--p-border); box-shadow: var(--shadow); }
+      .nav__list.open { display: flex; }
+      .nav__list .nav__link { display: block; padding: 12px 0; border-bottom: 1px solid var(--p-border); }
+      .nav__list .nav__link:last-child { border-bottom: none; }
+    }
+  </style>
+</head>
+<body>
+  <a href="#empezar" class="skip-link">Saltar al contenido</a>
+
+  <nav class="nav">
+    <div class="wrap">
+      <div class="nav__logo">
+                <img src="assets/logo-creativa.png" alt="Creativa Digital AQP" width="192" height="192" style="display: block;">
+                Creativa Digital AQP
+              </div>
+      <ul class="nav__list">
+        <li><a class="nav__link" href="#como-funciona">Cómo funciona</a></li>
+        <li><a class="nav__link" href="#beneficios">Beneficios</a></li>
+        <li><a class="nav__link" href="#testimonios">Testimonios</a></li>
+        <li><a class="nav__link" href="#preguntas">Preguntas frecuentes</a></li>
+        <li><a class="nav__link btn btn--primary" href="#empezar">Empezar por S/ 99</a></li>
+      </ul>
+      <button class="nav__toggle" aria-label="Menú" aria-expanded="false">☰</button>
+    </div>
+  </nav>
+
+  <section class="hero" aria-labelledby="hero-h">
+    <div class="wrap">
+      <h1 id="hero-h">Tu tienda merece más que un cuaderno.</h1>
+      <p>Creativa Comercios organiza tu inventario, cierra ventas por WhatsApp y te devuelve el control de tu negocio, todo por S/ 99.00 al mes.</p>
+      <div class="btn-row">
+        <a class="btn btn--primary btn--wide" href="#empezar">Empezar ahora por S/ 99</a>
+        <a class="btn btn--secondary btn--wide" href="#como-funciona">Ver cómo funciona</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- Cómo funciona -->
+  <section class="section section--dark" id="como-funciona" aria-label="Cómo funciona">
+    <div class="wrap">
+      <div class="section-head">
+        <h2 id="como-funciona-h">Cómo funciona en 3 pasos</h2>
+        <p>Desde que subes tu catálogo hasta que cierras el día, todo en un solo lugar.</p>
+      </div>
+      <div class="steps">
+                <div class="step reveal">
+                  <span class="step__number">01</span>
+                  <div class="step__content">
+                    <h3>Sube tu catálogo</h3>
+                    <p class="step__text">Fotos, tallas y precios en soles, ordenados. Un solo enlace que tu cliente abre desde el celular.</p>
+                  </div>
+                </div>
+                <div class="step reveal">
+                  <span class="step__number">02</span>
+                  <div class="step__content">
+                    <h3>Vende por WhatsApp</h3>
+                    <p class="step__text">Tu cliente elige en el catálogo, te escribe con el pedido listo y tú confirmas en el chat de siempre.</p>
+                  </div>
+                </div>
+                <div class="step reveal">
+                  <span class="step__number">03</span>
+                  <div class="step__content">
+                    <h3>Cierra el día con claridad</h3>
+                    <p class="step__text">Sabes cuánto vendiste en S/, qué se entregó y qué falta reponer, antes de bajar la persiana.</p>
+                  </div>
+                </div>
+              </div>
+    </div>
+  </section>
+
+  <!-- Tu rutina: antes y después -->
+  <section class="section" id="tu-rutina" aria-labelledby="tu-rutina-h">
+    <div class="wrap">
+      <div class="section-head">
+        <h2 id="tu-rutina-h">No es falta de esfuerzo. Es falta de sistema.</h2>
+        <p>Conoces esa sensación. Llegas a casa y todavía estás pensando en si alcanzan las zapatillas de la talla 40.</p>
+      </div>
+      <div class="features-grid">
+        <article class="card reveal">
+          <h3>9:15 PM · Con cuaderno y apuntes sueltos</h3>
+          <ul style="list-style: disc; padding-left: 20px; color: var(--p-muted); margin-bottom: 16px;">
+            <li>Anota pedidos en servilletas y papel suelto.</li>
+            <li>El WhatsApp se llena de preguntas que ya respondiste.</li>
+            <li>El apunte se pierde entre boletas y casi vendes el último par dos veces.</li>
+            <li>Cierre de mes a pura calculadora: no sabes cuánto ganaste realmente.</li>
+          </ul>
+          <p style="color: var(--p-fg); font-weight: 600;">Resultado: llegas cansado a cenar y el negocio sigue ocupando la mesa familiar.</p>
+        </article>
+        <article class="card reveal">
+          <h3>7:30 PM · Con Creativa Comercios</h3>
+          <ul style="list-style: disc; padding-left: 20px; color: var(--p-muted); margin-bottom: 16px;">
+            <li>Catálogo público con fotos y precios en S/.</li>
+            <li>Cada pedido por WhatsApp descuenta stock al instante.</li>
+            <li>Cierre diario claro antes de bajar la persiana.</li>
+            <li>Sabes cuánto vendiste, qué se entregó y qué falta reponer.</li>
+          </ul>
+          <p style="color: var(--p-fg); font-weight: 600;">Resultado: cierras la puerta con tranquilidad y disfrutas tu noche en familia.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- Video: muestra la aplicación -->
+  <section class="section section--dark" aria-labelledby="app-video-h">
+    <div class="wrap">
+      <div class="section-head" style="text-align: center;">
+        <h2 id="app-video-h" style="color: #fff;">Mira Creativa Comercios en acción</h2>
+        <p style="color: #cbd5e1; max-width: 600px; margin: 0 auto;">Ver cómo PYMES en Arequipa están digitalizando y automatizando sus ventas</p>
+      </div>
+      <div class="video-container">
+        <video autoplay loop muted playsinline preload="auto">
+          <source src="assets/video/demo.mp4" type="video/mp4">
+          Tu navegador no soporta video HTML5.
+        </video>
+      </div>
+      <div style="text-align: center;">
+        <p style="color: #9ca3af; font-size: 0.875rem;">Video demo de la plataforma</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Beneficios -->
+  <section class="section" id="beneficios" aria-labelledby="beneficios-h">
+    <div class="wrap">
+      <div class="section-head">
+        <h2 id="beneficios-h">Creativa Comercios llega para quedarse detrás del mostrador contigo.</h2>
+        <p>La mano amiga que tu tienda necesitaba.</p>
+      </div>
+      <div class="features-grid">
+        <article class="card reveal">
+          <h3>Catálogo siempre actualizado</h3>
+          <p>Muestra tus prendas, calzados y regalos con la presentación que tu trabajo merece. Fotos, tallas y precios en S/.</p>
+        </article>
+        <article class="card reveal">
+          <h3>Stock en tiempo real</h3>
+          <p>Cuando un vendedor registra una salida o entra un pedido, el almacén se actualiza al instante. Ya no vendes lo que no tienes.</p>
+        </article>
+        <article class="card reveal">
+          <h3>Cierres de venta por WhatsApp</h3>
+          <p>Sin pasarelas complicadas: tu cliente arma su carrito y confirma contigo en el chat de siempre.</p>
+        </article>
+        <article class="card reveal">
+          <h3>Citas para retiro en tienda</h3>
+          <p>Reserva horas para prueba de tallas o recojo en galería sin cruces de horario.</p>
+        </article>
+        <article class="card reveal">
+          <h3>Métricas claras</h3>
+          <p>Identifica tus productos estrella y el historial de cada cliente frecuente.</p>
+        </article>
+        <article class="card reveal">
+          <h3>Soporte en tu idioma</h3>
+          <p>Atención en español, desde Arequipa, para que nunca estés solo frente al software.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- Testimonios / Prueba social -->
+  <section class="section section--dark" id="testimonios" aria-labelledby="testimonios-h">
+    <div class="wrap">
+      <div class="section-head">
+        <h2 id="testimonios-h">Lo que dicen los comerciantes de Arequipa</h2>
+        <p>Historias reales de dueños de tienda que recuperaron su tiempo.</p>
+      </div>
+      <div class="features-grid">
+        <article class="card reveal">
+          <p style="font-size: 1.125rem; line-height: 1.6; margin-bottom: 16px; font-style: normal;">"Antes cerraba el día sin saber cuánto vendí. Ahora lo sé antes de bajar la persiana, y tengo más tiempo para mi familia."</p>
+          <p style="color: #fbbf24; font-weight: 600; font-style: normal;" class="author">— María Quispe, Boutique Andina, Cercado de Arequipa</p>
+        </article>
+        <article class="card reveal">
+          <p style="font-size: 1.125rem; line-height: 1.6; margin-bottom: 16px; font-style: normal;">"Mis clientes compran directo por WhatsApp desde el catálogo. El stock se actualiza solo y ya no vendo lo que no tengo."</p>
+          <p style="color: #fbbf24; font-weight: 600; font-style: normal;" class="author">— Carlos Mamani, Calzados Arequipa, San Lázaro</p>
+        </article>
+        <article class="card reveal">
+          <p style="font-size: 1.125rem; line-height: 1.6; margin-bottom: 16px; font-style: normal;">"La configuración estuvo lista en un día. Por S/ 99 al mes tengo todo: inventario, ventas y cierres claros."</p>
+          <p style="color: #fbbf24; font-weight: 600; font-style: normal;" class="author">— Lucía Flores, Regalos del Centro, Yanahuara</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- Preguntas frecuentes -->
+  <section class="section" id="preguntas" aria-labelledby="preguntas-h">
+    <div class="wrap">
+      <div class="section-head">
+        <h2 id="preguntas-h">Preguntas frecuentes</h2>
+        <p>Todo lo que necesitas saber antes de empezar.</p>
+      </div>
+      <div class="features-grid">
+        <article class="card reveal">
+          <h3>¿Cuánto cuesta?</h3>
+          <p>S/ 99.00 mensuales, plan único. Incluye la configuración inicial. No hay planes Básico, Profesional ni Empresarial.</p>
+        </article>
+        <article class="card reveal">
+          <h3>¿Hay permanencia?</h3>
+          <p>No. Puedes cancelar cuando quieras, sin penalidad.</p>
+        </article>
+        <article class="card reveal">
+          <h3>¿Incluye soporte?</h3>
+          <p>Sí, soporte en español desde Arequipa, para comercios peruanos.</p>
+        </article>
+        <article class="card reveal">
+          <h3>¿Necesito tarjeta de crédito?</h3>
+          <p>No. Puedes pagar con Yape, Plin o transferencia bancaria.</p>
+        </article>
+        <article class="card reveal">
+          <h3>¿Puedo importar mi catálogo actual?</h3>
+          <p>Sí. Te ayudamos a subir tus productos, fotos y precios en los primeros días.</p>
+        </article>
+        <article class="card reveal">
+          <h3>¿Funciona sin internet?</h3>
+          <p>Necesitas conexión para sincronizar ventas y stock. El catálogo se consulta desde cualquier celular.</p>
+        </article>
+        <article class="card reveal">
+          <h3>¿Es solo para tiendas de ropa?</h3>
+          <p>No. Sirve para cualquier comercio local: calzados, regalos, abarrotes, ferreterías y más.</p>
+        </article>
+        <article class="card reveal">
+          <h3>¿Puedo probarlo antes?</h3>
+          <p>Agenda una demo gratuita y conoce la plataforma sin compromiso.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- CTA final / Plan único -->
+  <section class="section" id="empezar" aria-labelledby="empezar-h">
+    <div class="wrap">
+      <div class="plan-card reveal">
+        <span class="plan-sub">Plan único · Configuración inicial incluida</span>
+        <h2 id="empezar-h">Tu tienda merece más que un cuaderno.</h2>
+        <p>Creativa Comercios organiza tu inventario, cierra ventas por WhatsApp y te devuelve el control de tu negocio.</p>
+        <div class="plan-price">S/ 99.00</div>
+        <div class="btn-row" style="justify-content: center; margin-top: 32px;">
+          <a class="btn btn--primary btn--wide" style="max-width: 320px; background:#25d366;color:#fff;border:none;" href="https://wa.me/51983844572?text=Hola%20quiero%20empezar%20con%20Creativa%20Comercios%20por%20S/99.00%20al%20mes.">Empezar por S/ 99 al mes</a>
+        </div>
+        <p style="margin-top: 24px; font-size: 0.875rem; color: #9ca3af;">Sin permanencia. Cancela cuando quieras. Soporte en español desde Arequipa.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <div class="wrap">
+      <div class="footer__brand">
+        <div class="nav__logo" style="font-size: 1.25rem;">
+          <img src="assets/logo-creativa.png" alt="Creativa Digital AQP" width="168" height="168" style="display: block;">
+          Creativa Digital AQP
+        </div>
+        <p class="footer__lede">Plataforma comercial para comercios peruanos. Desde Arequipa, para todo el país.</p>
+      </div>
+      <div class="footer__col">
+        <h3>Producto</h3>
+        <ul>
+          <li><a href="#como-funciona">Cómo funciona</a></li>
+          <li><a href="#beneficios">Beneficios</a></li>
+          <li><a href="#testimonios">Testimonios</a></li>
+        </ul>
+      </div>
+      <div class="footer__col">
+        <h3>Empresa</h3>
+        <ul>
+          <li><a href="#preguntas">Preguntas frecuentes</a></li>
+          <li><a href="#">Política de privacidad</a></li>
+          <li><a href="#">Términos y condiciones</a></li>
+        </ul>
+      </div>
+      <div class="footer__col">
+        <h3>Contacto</h3>
+        <ul>
+          <li><a href="https://wa.me/51983844572" target="_blank" rel="noopener noreferrer">WhatsApp: 51983844572</a></li>
+          <li><a href="https://www.instagram.com/creativadigitalaqp" target="_blank" rel="noopener noreferrer">Instagram</a></li>
+          <li><a href="https://www.facebook.com/creativadigitalaqp" target="_blank" rel="noopener noreferrer">Facebook</a></li>
+        </ul>
+      </div>
+      <div class="footer__legal">
+        <span class="credits">© 2026 Creativa Digital AQP · Arequipa, Perú</span>
+        <span class="credits">Precio: S/ 99.00 mensuales, plan único, configuración inicial incluida</span>
+      </div>
+    </div>
+  </footer>
+
+  <!-- CTA fijo móvil -->
+  <div class="actionbar">
+    <a class="btn btn--primary" href="#empezar">Empezar por S/ 99</a>
+  </div>
+
+  <!-- WhatsApp Floating Button -->
+  <a class="whatsapp-float" href="https://wa.me/51983844572?text=Hola%20quiero%20empezar%20con%20Creativa%20Comercios%20por%20S/99.00%20al%20mes." aria-label="Escríbenos por WhatsApp">
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="30" height="30" fill="#25D366">
+      <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.79-1.653-2.063-.173-.272-.018-.458.13-.606.134-.133.297-.347.446-.52.149-.174.198-.298.298-.472.099-.174.05-.372-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.372-.01-.57-.01-.198 0-.42.01-.618.075-.198.074-.553.243-.916.487-.362.243-.583.396-.607.558-.038.149-.058.198-.075.222-.196.298-.62.678-1.134 1.582-.412.788-.678 1.582-.9 2.278-.243.73-.188 1.48-.272 2.124-.104.778.317 1.448 1.047 1.997.73.55 1.425.998 1.798 1.178.223.105.407.148.644.13.243-.034.542-.272.767-.866.223-.594.224-1.133.134-1.582-.075-.373-.272-.747-.488-1.101-.2-.327-.487-.646-.866-.646-.124 0-.243.02-.362.075l-.075.025-.075.025z"/>
+    </svg>
+  </a>
+
+  <script>
+    // ===== IntersectionObserver reveal (B7, B11) =====
+    (function () {
+      var reduced = window.matchMedia('(prefers-reduced-motion: reduce)');
+      var observer = new IntersectionObserver(function (entries) {
+        entries.forEach(function (entry) {
+          if (entry.isIntersecting) {
+            entry.target.classList.add('visible');
+            observer.unobserve(entry.target);
+          }
+        });
+      }, { threshold: 0.1, rootMargin: '0px 0px -50px 0px' });
+
+      document.querySelectorAll('.reveal').forEach(function (el) {
+        observer.observe(el);
+      });
+
+      var toggle = document.querySelector('.nav__toggle');
+      var list = document.querySelector('.nav__list');
+      if (toggle && list) {
+        toggle.addEventListener('click', function () {
+          var isOpen = list.classList.toggle('open');
+          toggle.setAttribute('aria-expanded', isOpen ? 'true' : 'false');
+        });
+      }
+    })();
+  </script>
+</body>
+</html>
