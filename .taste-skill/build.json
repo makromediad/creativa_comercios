@@ -1,0 +1,11 @@
+{
+ "page": "index.html",
+ "url": null,
+ "root": null,
+ "kind": "software",
+ "category": "SaaS de gestión para comercios",
+ "primary": "Solicitar demostración gratuita",
+ "rounds": 3,
+ "start": "2026-11-25T23:05:55.786Z",
+ "by": "gate.mjs --start"
+}
