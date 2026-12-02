@@ -1,0 +1,51 @@
+{
+  "site": {
+    "name": "Creativa Comercios",
+    "tagline": "Tu tienda merece más que un cuaderno",
+    "nav": {
+      "dia": "El día a día",
+      "rutina": "Tu rutina",
+      "resultados": "Resultados",
+      "preguntas": "Preguntas"
+    },
+    "cta": {
+      "empezar": "Empezar por S/ 99",
+      "liberar": "Quiero liberar mi tienda",
+      "ver_funciona": "Ver cómo funciona"
+    }
+  },
+  "hero": {
+    "badge": "Plataforma Comercial · Arequipa · Moneda oficial PEN (S/)",
+    "title": "Tu tienda merece más que un cuaderno.",
+    "subtitulo": "Creativa Comercios organiza tu inventario, cierra ventas por WhatsApp y te devuelve el control de tu negocio — todo por S/ 99.00 al mes.",
+    "prueba": "“No estás comprando un software. Estás recuperando tus tardes con tu familia. … Creativa Comercios no gestiona tu tienda. Cuida el sueño que empezaste cuando abriste la persiana por primera vez.”"
+  },
+  "features": {
+    "titulo": "Cómo funciona Creativa Comercios",
+    "items": [
+      {
+        "titulo": "1. Sube tu catálogo",
+        "descripcion": "Fotos, tallas y precios en soles, ordenados. Un solo enlace que tu cliente abre desde el celular."
+      },
+      {
+        "titulo": "2. Vende por WhatsApp",
+        "descripcion": "Tu cliente elige en el catálogo, te escribe con el pedido listo y tú confirmas en el chat de siempre."
+      },
+      {
+        "titulo": "3. Cierra el día con claridad",
+        "descripcion": "Sabes cuánto vendiste en S/, qué se entregó y qué falta reponer, antes de bajar la persiana."
+      }
+    ]
+  },
+  "plan": {
+    "titulo": "Una suscripción. Un precio. Sin letras pequeñas.",
+    "precio": "S/ 99.00 / mes",
+    "descripcion": "Plan único con configuración inicial incluida. Incluye acceso de Administrador y Vendedor.",
+    "incluir": [
+      "Administrador y Vendedor",
+      "Hasta 11 comercios conectados en Arequipa",
+      "Respaldo seguro",
+      "Sin planes que nunca usarás"
+    ]
+  }
+}
