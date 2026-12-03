@@ -27,8 +27,8 @@
   <style>
     /* ===== Base y variables (landing-page-design skill - Part B) ===== */
     :root {
-      --p-bg: #ffffff;
-      --p-fg: #0f172a;
+      --p-bg: #000000;
+      --p-fg: #ffffff;
       --p-accent: #fbbf24;
       --p-accent-dark: #d97706;
       --p-muted: #64748b;
@@ -65,11 +65,9 @@
       content: "";
       position: fixed;
       inset: 0;
-      background: #fff var(--bg-commerces) center / cover no-repeat;
-      opacity: 0.46;
+      background: #000000;
       pointer-events: none;
       z-index: -1;
-      animation: background-drift 24s ease-in-out infinite alternate;
     }
     @keyframes background-drift {
       from { transform: scale(1) translate3d(0, 0, 0); }
@@ -199,10 +197,10 @@
 
     /* ===== Cards ===== */
     .card {
-      background: var(--p-surface);
-      backdrop-filter: blur(12px);
-      -webkit-backdrop-filter: blur(12px);
-      border: 1px solid var(--p-border);
+      background: rgba(255, 255, 255, 0.06);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      border: 1px solid rgba(255, 255, 255, 0.08);
       border-radius: var(--radius-lg);
       padding: 32px 24px;
       transition: transform var(--dur-300) var(--curve-base), box-shadow var(--dur-300) var(--curve-base);
@@ -230,7 +228,7 @@
     .section--dark p { color: #cbd5e1; }
     .section--dark .muted { color: #9ca3af; }
     .section--dark .card {
-      background: rgba(31, 31, 31, 0.6);
+      background: rgba(255, 255, 255, 0.06);
       backdrop-filter: blur(16px);
       -webkit-backdrop-filter: blur(16px);
       border: 1px solid rgba(255, 255, 255, 0.08);
@@ -490,8 +488,8 @@
     /* ===== Cierre / Footer ===== */
     footer.footer {
       padding: 80px 0 40px;
-      border-top: 1px solid var(--p-border);
-      background: var(--p-surface);
+      border-top: 1px solid rgba(255, 255, 255, 0.1);
+      background: rgba(0, 0, 0, 0.6);
     }
     .footer .wrap { display: grid; gap: 40px; }
     .footer__brand { display: flex; flex-direction: column; gap: 16px; }
@@ -669,9 +667,12 @@
       text-align: center;
       gap: 24px;
       padding: 32px;
-      background: var(--p-surface);
+      background: rgba(255, 255, 255, 0.04);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
       border-radius: var(--radius-lg);
       position: relative;
+      border: 1px solid rgba(255, 255, 255, 0.06);
     }
     .historia-paso::before {
       content: '';
@@ -723,23 +724,7 @@
 <body>
   <a href="#empezar" class="skip-link">Saltar al contenido</a>
 
-  <nav class="nav">
-    <div class="wrap">
-      <div class="nav__logo">
-                <img src="assets/logo-creativa.png" alt="Creativa Digital AQP" width="192" height="192" style="display: block;">
-                Creativa Digital AQP
-              </div>
-      <ul class="nav__list">
-        <li><a class="nav__link" href="#como-funciona">Cómo funciona</a></li>
-        <li><a class="nav__link" href="#beneficios">Beneficios</a></li>
-        <li><a class="nav__link" href="#historia">Historia</a></li>
-        <li><a class="nav__link" href="#testimonios">Testimonios</a></li>
-        <li><a class="nav__link" href="#preguntas">Preguntas frecuentes</a></li>
-        <li><a class="nav__link btn btn--primary" href="#empezar">Empezar por S/ 50</a></li>
-      </ul>
-      <button class="nav__toggle" aria-label="Menú" aria-expanded="false">☰</button>
-    </div>
-  </nav>
+
 
   <section class="hero" aria-labelledby="hero-h">
     <div class="wrap">
