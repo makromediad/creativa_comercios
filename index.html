@@ -64,7 +64,7 @@
     body::before {
       content: "";
       position: fixed;
-      inset: -4%;
+      inset: 0;
       background: #fff var(--bg-commerces) center / cover no-repeat;
       opacity: 0.46;
       pointer-events: none;
@@ -73,7 +73,7 @@
     }
     @keyframes background-drift {
       from { transform: scale(1) translate3d(0, 0, 0); }
-      to { transform: scale(1.05) translate3d(-1%, -1%, 0); }
+      to { transform: scale(1.02) translate3d(-0.5%, -0.5%, 0); }
     }
     @media (prefers-reduced-motion: reduce) {
       body::before { animation: none; }
@@ -165,6 +165,8 @@
       transform: translateX(-50%);
       width: 560px;
       height: 560px;
+      max-width: 90vw;
+      max-height: 90vh;
       background: radial-gradient(circle, rgba(251, 191, 36, 0.18), transparent 70%);
       pointer-events: none;
       animation: float 6s ease-in-out infinite;
@@ -284,9 +286,23 @@
   0%, 100% { transform: translateY(0); }
   50% { transform: translateY(-20px); }
 }
+      /* Precio resaltante en hero */
+      .hero .plan-price { animation: shimmer 3s ease-in-out infinite; }
+
+    /* === Shimmer Animation === */
+.shimmer { position: relative; }
+.shimmer::before {
+  content: '';
+  position: absolute;
+  top: 0; left: 0; right: 0; bottom: 0;
+  background: linear-gradient(90deg, transparent, rgba(255,255,255,0.3), transparent);
+  transform: translateX(-100%);
+  animation: shimmer 3s ease-in-out infinite;
+}
+
 @keyframes pulse {
-  0%, 100% { opacity: 1; }
-  50% { opacity: 0.5; }
+  0%, 100% { opacity: 1; transform: scale(1); }
+  50% { opacity: 0.85; transform: scale(1.1); }
 }
 @keyframes slideIn {
   from { opacity: 0; transform: translateX(-20px); }
@@ -461,8 +477,8 @@
   animation: pulse 2s ease-in-out infinite;
 }
 @keyframes pulse {
-  0%, 100% { opacity: 1; }
-  50% { opacity: 0.7; }
+  0%, 100% { opacity: 1; transform: scale(1); }
+  50% { opacity: 0.85; transform: scale(1.1); }
 }
 .offer-badge .badge-period {
   font-size: 0.65rem;
@@ -562,9 +578,12 @@
       /* Hero optimizado para móvil */
       .hero { padding: 80px 0 60px; }
       .hero h1 { font-size: 2.5rem; margin-bottom: 20px; }
+      /* Precio resaltante en hero */
+      .hero .plan-price { animation: shimmer 3s ease-in-out infinite; }
       .hero p { font-size: 1rem; margin-bottom: 24px; max-width: 100%; }
       .hero .btn-row { gap: 16px; flex-direction: column; }
       .hero .btn--wide { width: 100%; }
+      .hero::before { width: 80vw; height: 80vw; max-width: 320px; max-height: 320px; top: -40px; }
 
       /* Buttons con mejores touch targets */
       .btn { min-height: 48px; padding: 14px 20px; }
@@ -610,6 +629,7 @@
       .nav__list { padding: 16px; }
       .nav__list .nav__link { padding: 14px 12px; font-size: 1rem; }
       .nav__toggle { width: 44px; height: 44px; }
+      .nav__logo img { width: 48px !important; height: 48px !important; }
 
       /* Reducir padding en cards */
       .card { padding: 24px 16px; }
@@ -629,7 +649,75 @@
       .steps { gap: 24px; }
       .step__number { font-size: 3rem; }
     }
-    /* --------------------------------------------------------- */
+    /* Historia / Flujo de compra */
+    .historia-flujo {
+      display: flex;
+      flex-direction: column;
+      gap: 32px;
+      margin-top: 40px;
+    }
+    @media (min-width: 768px) {
+      .historia-flujo {
+        flex-direction: column;
+        gap: 40px;
+      }
+    }
+    .historia-paso {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      gap: 24px;
+      padding: 32px;
+      background: var(--p-surface);
+      border-radius: var(--radius-lg);
+      position: relative;
+    }
+    .historia-paso::before {
+      content: '';
+      position: absolute;
+      left: 50%;
+      top: 32px;
+      bottom: 32px;
+      width: 2px;
+      background: var(--p-accent);
+      opacity: 0.5;
+    }
+    .historia-paso .paso-numero {
+      position: absolute;
+      left: 50%;
+      top: 0;
+      transform: translateX(-50%);
+      font-size: 3rem;
+      font-weight: 800;
+      color: var(--p-accent);
+      line-height: 1;
+      z-index: 10;
+    }
+    .historia-paso .paso-img {
+      width: 100%;
+      max-width: 320px;
+      margin: 0 0 24px;
+      border-radius: var(--radius);
+      overflow: hidden;
+    }
+    .historia-paso .paso-img img {
+      width: 100%;
+      height: auto;
+    }
+    .historia-paso .paso-texto {
+      width: 100%;
+      text-align: center;
+    }
+    .paso-texto h3 {
+      font-size: 1.25rem;
+      margin-bottom: 8px;
+    }
+    .paso-texto p {
+      font-size: 0.95rem;
+      color: var(--p-muted);
+      line-height: 1.5;
+    }
   </style>
 </head>
 <body>
@@ -644,6 +732,7 @@
       <ul class="nav__list">
         <li><a class="nav__link" href="#como-funciona">Cómo funciona</a></li>
         <li><a class="nav__link" href="#beneficios">Beneficios</a></li>
+        <li><a class="nav__link" href="#historia">Historia</a></li>
         <li><a class="nav__link" href="#testimonios">Testimonios</a></li>
         <li><a class="nav__link" href="#preguntas">Preguntas frecuentes</a></li>
         <li><a class="nav__link btn btn--primary" href="#empezar">Empezar por S/ 50</a></li>
@@ -655,7 +744,7 @@
   <section class="hero" aria-labelledby="hero-h">
     <div class="wrap">
       <h1 id="hero-h">Tu tienda merece más que un cuaderno.</h1>
-      <p>Creativa Comercios organiza tu inventario, cierra ventas por WhatsApp y te devuelve el control de tu negocio, todo por S/ 99.00 al mes. <span style="text-decoration: line-through; color: rgba(255,255,255,0.5);">Oferta S/ 50.00</span> <strong style="color: #ff6b35;">Lanzamiento S/ 50.00</strong> hasta el 20 dic</p>
+      <p>Creativa Comercios organiza tu inventario, cierra ventas por WhatsApp y te devuelve el control de tu negocio, todo por S/ 99.00 al mes. <span style="text-decoration: line-through; color: rgba(255,255,255,0.5);">Oferta S/ 50.00</span> <strong class="shimmer" style="color: #ff6b35;">Lanzamiento S/ 50.00</strong> hasta el 20 dic</p>
       <div class="btn-row">
         <a class="btn btn--primary btn--wide" href="#empezar">Empezar ahora por S/ 50</a>
         <a class="btn btn--secondary btn--wide" href="#como-funciona">Ver cómo funciona</a>
@@ -791,8 +880,8 @@
       </div>
       <div class="features-grid">
         <article class="card reveal">
-          <p style="font-size: 1.125rem; line-height: 1.6; margin-bottom: 16px; font-style: normal;">"Antes cerraba el día sin saber cuánto vendí. Ahora lo sé antes de bajar la persiana, y tengo más tiempo para mi familia."</p>
-          <p style="color: #fbbf24; font-weight: 600; font-style: normal;" class="author">— María Quispe, Boutique Andina, Cercado de Arequipa</p>
+          <p style="font-size: 1.125rem; line-height: 1.6; margin-bottom: 16px; font-style: normal;">"Antes cerraba el día sin saber cuánto vendí. Ahora lo sé antes de bajar la persiana del centro comercial, y tengo más tiempo para mi familia."</p>
+          <p style="color: #fbbf24; font-weight: 600; font-style: normal;" class="author">— Carlos Ramos, Stand Joven, Centro Comercial Arequipa</p>
         </article>
         <article class="card reveal">
           <p style="font-size: 1.125rem; line-height: 1.6; margin-bottom: 16px; font-style: normal;">"Mis clientes compran directo por WhatsApp desde el catálogo. El stock se actualiza solo y ya no vendo lo que no tengo."</p>
@@ -801,6 +890,68 @@
         <article class="card reveal">
           <p style="font-size: 1.125rem; line-height: 1.6; margin-bottom: 16px; font-style: normal;">"La configuración estuvo lista en un día. Por S/ 99 al mes tengo todo: inventario, ventas y cierres claros."</p>
           <p style="color: #fbbf24; font-weight: 600; font-style: normal;" class="author">— Lucía Flores, Regalos del Centro, Yanahuara</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- Nuestra historia / flujo de compra -->
+  <section class="section" id="historia" aria-labelledby="historia-h">
+    <div class="wrap">
+      <div class="section-head">
+        <h2 id="historia-h">La historia de Carlos</h2>
+        <p>No es solo software. Es la tranquilidad de cerrar el día sabiendo que todo está en orden.</p>
+      </div>
+      <div class="historia-flujo">
+        <article class="historia-paso reveal">
+          <span class="paso-numero">1</span>
+          <div class="paso-img">
+            <img src="assets/frames/historia-paso-01-carlos-publica.png" alt="Carlos publica su primer catálogo en Facebook desde su stand en el centro comercial">
+          </div>
+          <div class="paso-texto">
+            <h3>El primer post, la primera ilusión</h3>
+            <p>Carlos está frente a su stand de ropa juvenil en el centro comercial de Arequipa. Camisetas, jeans, zapatillas — todo ordenado, listo para la temporada. Saca el celular, abre Facebook, sube las fotos del nuevo catálogo con el enlace directo. Su dedo duda un segundo en "Publicar". Es su primera vez vendiendo digital. Lo publica y suelta el aire. En ese instante, su stand ya no cierra cuando baja la persiana del centro comercial.</p>
+          </div>
+        </article>
+        <article class="historia-paso reveal">
+          <span class="paso-numero">2</span>
+          <div class="paso-img">
+            <img src="assets/frames/historia-paso-02-lucia-catalogo.png" alt="Una clienta descubre el catálogo desde su celular en la plaza de comidas">
+          </div>
+          <div class="paso-texto">
+            <h3>Lucía, en la plaza de comidas, sonríe</h3>
+            <p>Lucía está comiendo un ceviche en la plaza de comidas cuando ve el post. Hace clic en el enlace sin pensarlo. En su celular aparece el catálogo completo: fotos que se sienten, tallas reales, precios en soles. Se imagina la chaqueta bomber puesta. No descargó nada. No se registró en nada. Solo navegó, quiso, decidió. La tecnología, por una vez, se hizo invisible.</p>
+          </div>
+        </article>
+        <article class="historia-paso reveal">
+          <span class="paso-numero">3</span>
+          <div class="paso-img">
+            <img src="assets/frames/historia-paso-03-carlos-whatsapp.png" alt="El mensaje de WhatsApp con el pedido">
+          </div>
+          <div class="paso-texto">
+            <h3>Un mensaje, una conversación real</h3>
+            <p>El WhatsApp de Carlos vibra en la mesa del stand. "Hola, me interesa la chaqueta bomber talla M, ¿tienen?". No fue un formulario frío. Fue una conversación. Carlos contesta desde el mostrador, con la voz escrita de siempre: "Sí, la tengo aquí, te queda perfecta". Lucía confirma. Sin pasarela, sin tarjeta, sin fricción. Solo confianza.</p>
+          </div>
+        </article>
+        <article class="historia-paso reveal">
+          <span class="paso-numero">4</span>
+          <div class="paso-img">
+            <img src="assets/frames/historia-paso-04-carlos-inventario.png" alt="Carlos marca el pedido como entregado y el stock baja automáticamente">
+          </div>
+          <div class="paso-texto">
+            <h3>El paquete que viaja con cariño</h3>
+            <p>Carlos dobla la chaqueta con la misma dedicación con la que atiende a sus clientas presenciales. La envuelve, escribe una nota a mano. Cuando el repartidor se la lleva, marca "Entregado" en su teléfono. En ese instante, el stock de chaquetas bomber baja de 12 a 11. Automático. Sin que él tuviera que abrir una planilla. El sistema pensó por él.</p>
+          </div>
+        </article>
+        <article class="historia-paso reveal">
+          <span class="paso-numero">5</span>
+          <div class="paso-img">
+            <img src="assets/frames/historia-paso-05-carlos-reporte.png" alt="El reporte de fin de día en el celular de Carlos">
+          </div>
+          <div class="paso-texto">
+            <h3>La noche llega, la calma también</h3>
+            <p>Son las 9:00 pm. Carlos cierra la persiana del stand. Antes, esta hora significaba cuadernos abiertos, calculadora, dudas: ¿vendí bien? ¿me faltó algo? Hoy abre su celular y ve el reporte: 4 ventas, S/ 1,240, la chaqueta bomber fue la estrella. Cierra la app. Respira. Mañana será otro día de atender, vender, crecer. Y él solo tiene que preocuparse de lo que ama: su ropa juvenil.</p>
+          </div>
         </article>
       </div>
     </div>
@@ -857,11 +1008,11 @@
         <span class="plan-sub">Plan único · Configuración inicial incluida</span>
         <h2 id="empezar-h">Tu tienda merece más que un cuaderno.</h2>
         <p>Creativa Comercios organiza tu inventario, cierra ventas por WhatsApp y te devuelve el control de tu negocio.</p>
-        <div class="offer-badge"><span>Lanzamiento</span> <strong>S/ 50.00</strong> <span class="badge-period">hasta el 20 dic</span></div>
+        <div class="offer-badge"><span>Lanzamiento</span> <strong class="shimmer">S/ 50.00</strong> <span class="badge-period">hasta el 20 dic</span></div>
         <div class="plan-price" style="text-decoration: line-through; color: rgba(255,255,255,0.5);">S/ 99.00</div>
-        <div class="plan-price" style="color: #fff; font-size: 4.5rem; font-weight: 800; display: inline-block;">S/ 50.00</div>
+        <div class="plan-price shimmer" style="color: #fff; font-size: 4.5rem; font-weight: 800; display: inline-block;">S/ 50.00</div>
         <div class="btn-row" style="justify-content: center; margin-top: 32px;">
-          <a class="btn btn--primary btn--wide" style="max-width: 320px; background:#ff6b35;color:#fff;border:none;" href="https://wa.me/51983844572?text=Hola%20quiero%20empezar%20con%20Creativa%20Comercios%20por%20S%2F50.00%20al%20mes.%20Oferta%20de%20lanzamiento.%20">Empezar por S/ 50 al mes</a>
+          <a class="btn btn--primary btn--wide shimmer" style="max-width: 320px; background:#ff6b35;color:#fff;border:none;" href="https://wa.me/51983844572?text=Hola%20quiero%20empezar%20con%20Creativa%20Comercios%20por%20S%2F50.00%20al%20mes.%20Oferta%20de%20lanzamiento.%20">Empezar por S/ 50 al mes</a>
         </div>
         <p style="margin-top: 24px; font-size: 0.875rem; color: #9ca3af;">Sin permanencia. Cancela cuando quieras. Soporte en español desde Arequipa.</p>
       </div>
@@ -883,6 +1034,7 @@
         <ul>
           <li><a href="#como-funciona">Cómo funciona</a></li>
           <li><a href="#beneficios">Beneficios</a></li>
+          <li><a href="#historia">Historia</a></li>
           <li><a href="#testimonios">Testimonios</a></li>
         </ul>
       </div>
@@ -955,3 +1107,4 @@
   </script>
 </body>
 </html>
+
