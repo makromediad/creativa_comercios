@@ -468,7 +468,8 @@
 
     /* ===== Video ===== */
     .video-container { position: relative; padding-bottom: 56.25%; height: 0; margin: 40px 0; max-width: 900px; margin-left: auto; margin-right: auto; }
-    .video-container video { position: absolute; top: 0; left: 0; width: 100%; height: 100%; border-radius: 12px; box-shadow: 0 20px 40px rgba(0,0,0,0.3); }
+    .video-container .video-frame { position: absolute; top: 0; left: 0; width: 100%; height: 100%; border-radius: 12px; box-shadow: 0 20px 40px rgba(0,0,0,0.3); overflow: hidden; }
+    .video-container .video-frame iframe { position: absolute; top: 0; left: 0; width: 100%; height: 100%; border: 0; }
 
     /* ===== Testimonios ===== */
     .testimonios-card { font-style: normal; }
@@ -632,10 +633,9 @@
         <p style="color: #cbd5e1; max-width: 600px; margin: 0 auto;">Ver cómo PYMES en Arequipa están digitalizando y automatizando sus ventas</p>
       </div>
       <div class="video-container">
-        <video autoplay loop muted playsinline preload="auto">
-          <source src="assets/video/demo.mp4" type="video/mp4">
-          Tu navegador no soporta video HTML5.
-        </video>
+        <div class="video-frame">
+          <iframe width="100%" height="100%" src="https://www.youtube.com/embed/UbQ4pWP34KI?autoplay=1&mute=1&rel=0&modestbranding=1&playsinline=1&enablejsapi=1" title="Video demo de la plataforma" title="Video demo de la plataforma" frameBorder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowFullScreen></iframe>
+        </div>
       </div>
       <div style="text-align: center;">
         <p style="color: #9ca3af; font-size: 0.875rem;">Video demo de la plataforma</p>
